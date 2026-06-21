@@ -1,0 +1,9 @@
+---
+name: "cargo-audit-install"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install cargo-audit
+      run: cargo install cargo-audit
+      shell: bash

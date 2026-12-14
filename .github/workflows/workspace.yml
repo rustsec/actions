@@ -16,3 +16,28 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: yamllint --no-warnings .
+
+  cargo-audit-install:
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        # TODO(tarcieri): `macos-latest` when runners are reliable
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./cargo-audit-install
+        with:
+          version: '0.23.0'
+        env:
+          CARGO_BUILD_TARGET: wasm32-unknown-unknown
+      - name: Verify the installed release binary
+        shell: bash
+        run: |
+          cargo audit --version
+          cargo binstall --list --json-output | jq -e '
+            any(.[]; .name == "cargo-audit" and .method == "Binstall"
+                     and .binstall_version == "0.23.0")'

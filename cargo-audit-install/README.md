@@ -7,7 +7,7 @@ crates.io using the published lockfile.
 
 ```yaml
 steps:
-  - uses: actions/checkout@v6
+  - uses: actions/checkout@v7
   - uses: rustsec/actions/cargo-audit-install@main
   - run: cargo audit
 ```
